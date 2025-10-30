@@ -1,0 +1,261 @@
+      module source_variables
+
+         implicit none
+
+         integer, save :: particle_code
+         integer, save :: heavyion_atomic_number, heavyion_mass_number, heavyion_isomer
+
+         double precision, save :: momentum_energy, particle_weight
+         logical, save :: energy_logical_flag
+
+         double precision, save :: divergence_x, divergence_y
+         logical, save :: gaussian_divergence_logical_flag
+
+         double precision, save :: coordinate_x, coordinate_y, coordinate_z
+
+         integer, save :: direction_flag
+         double precision, save :: direction_cosx, direction_cosy, direction_cosz
+
+         double precision, save :: polarization_cosx, polarization_cosy, polarization_cosz
+
+         double precision, save :: particle_age
+         double precision, save :: kshort_component
+         double precision, save :: delayed_radioactive_decay
+
+      end module source_variables
+
+      include 'source_library.inc'
+
+*=== Source ===========================================================*
+
+      subroutine SOURCE ( nomore )
+
+         use source_library
+         use source_variables
+
+         implicit none
+
+         double precision xdummy
+         integer :: nomore, debug_lines = 100
+         logical, save :: first_run = .true.
+
+         character(len=:), allocatable, save :: filename
+         double precision :: energy
+
+         ! Function declarations
+
+         double precision sample_sobp_from_file
+         double precision sample_gaussian_momentum_energy
+         double precision sample_flat_distribution
+         double precision FLRNDM
+
+         nomore = 0
+
+         call initialization()
+
+         if ( first_run ) then
+            first_run = .false.
+
+            if (trim(SDUSOU) == 'bortfeld') then
+               filename = 'sobp_bortfeld.dat'
+            else if (trim(SDUSOU) == 'sebastia') then
+               filename = 'sobp_sebastian.dat'
+            else if (trim(SDUSOU) == 'jette') then
+               if (WHASOU(1) > ZERZER) then
+                  filename = 'sobp_jette_calculated.dat'
+                  call generate_sobp(filename)
+               else
+                  filename = 'sobp_jette.dat'
+               end if
+            else
+               filename = 'sobp.dat'
+            end if
+         end if
+
+         energy_logical_flag = .true.
+
+         energy = sample_sobp_from_file(filename, "MeV")
+         momentum_energy = sample_gaussian_momentum_energy( energy, energy * 0.025D0 )
+
+         coordinate_x = sample_flat_distribution( -5.0D0, 5.0D0 )
+         coordinate_y = sample_flat_distribution( -5.0D0, 5.0D0 )
+
+         call set_primary()
+         call print_primary( debug_lines )
+
+         return
+      end
+
+*======================================================================*
+
+      subroutine generate_sobp( filename )
+
+         use source_library
+
+         character(len=*) :: filename
+
+         double precision :: R0, chi
+         double precision :: alpha, p0, p
+         double precision :: q, rk, ek, wk, nk, kk
+         integer :: n, k
+
+         R0 = WHASOU(1)
+         chi = WHASOU(2)
+         n = NINT(WHASOU(3))
+         alpha = WHASOU(4)
+         p0 = WHASOU(5)
+         p = WHASOU(6)
+
+         call OAUXFI( filename, LUNRDB, 'NEW', ierr )
+
+         if ( ierr .eq. 1 ) then
+            call FLABRT('sample_sobp', 'Unable to open SOBP file')
+         end if
+
+         write(LUNRDB, *) '# SOBP generated using the algorithm by Jette'
+         write(LUNRDB, *) '#'
+         write(LUNRDB, *) '# Parameters:'
+         write(LUNRDB, *) '#'
+         write(LUNRDB, *) '#    R0:    ', R0
+         write(LUNRDB, *) '#    chi:   ', chi
+         write(LUNRDB, *) '#    n:     ', n
+         write(LUNRDB, *) '#    alpha: ', alpha
+         write(LUNRDB, *) '#    p0:    ', p0
+         write(LUNRDB, *) '#    p:     ', p
+         write(LUNRDB, *) '#'
+
+         q = ONEONE - ONEONE / p
+
+         do k = 0, n
+            kk = k
+            nk = n
+
+            rk = (ONEONE - (ONEONE - kk/nk) * chi) * R0
+            ek = (rk / alpha) ** (ONEONE / p0)
+
+            if (k == 0) then
+               wk = ONEONE - (ONEONE - ONEONE/(TWOTWO*nk)) ** q
+            else if (k == n) then
+               wk = (ONEONE/(TWOTWO*nk)) ** q
+            else
+               wk = (ONEONE - ONEONE/nk * (kk - HLFHLF)) ** q - (ONEONE - ONEONE/nk * (kk + HLFHLF)) ** q
+            end if
+
+            write(LUNRDB, *) ek, wk
+         end do
+
+         close( LUNRDB )
+
+         return
+      end
+
+*======================================================================*
+
+      function sample_sobp_from_file( filename, energy_unit ) result ( sample )
+
+         use source_library
+
+         implicit none
+
+         logical, save :: first_run = .true.
+         character(*) :: filename, energy_unit
+         integer ierr, io, line, bins
+         double precision sample
+         double precision t1, t2, FLRNDM, xdummy, energy_unit_to_scale_factor, scale_factor
+         double precision, allocatable, dimension(:) :: energy, intensity, probability
+         double precision random_probability
+
+         save energy, intensity, probability, bins
+
+         if ( first_run ) then
+            write ( LUNOUT, * ) '# ------------------------------------------------'
+            write ( LUNOUT, * ) '#'
+            write ( LUNOUT, * ) '# SOBP sampling requested'
+            write ( LUNOUT, * ) '#'
+
+            scale_factor = energy_unit_to_scale_factor(energy_unit)
+
+            bins = 0
+
+            call OAUXFI( filename, LUNRDB, 'OLD', ierr )
+
+            if ( ierr .eq. 1 ) then
+               call FLABRT('sample_sobp_from_file', 'Unable to open SOBP file')
+            end if
+
+            do
+               read ( LUNRDB, *, iostat = io ) t1, t2
+               if ( io .eq. 0 ) then
+                  bins = bins + 1
+*           Failed to read line corretly, possible comment - skipping
+               else if ( io .gt. 0 ) then
+                  cycle
+*           End of file
+               else if ( io .lt. 0 ) then
+                  exit
+               end if
+            end do
+
+            allocate( energy( bins ) )
+            allocate( intensity( bins ) )
+            allocate( probability( bins ) )
+
+            write ( LUNOUT, "(A, I6)" ) ' # Number of energies: ', bins
+            write ( LUNOUT, * ) '#'
+            write ( LUNOUT, * ) '# Processed energies:'
+            write ( LUNOUT, * ) '#'
+            write ( LUNOUT, * ) '# E [GeV],       Weight'
+
+            line = 1
+
+            rewind( LUNRDB )
+
+            do
+               read ( LUNRDB, *, iostat = io ) t1, t2
+               if ( io .eq. 0 ) then
+
+                  energy(line) = t1 * scale_factor
+                  intensity(line) = t2
+
+                  write ( LUNOUT, "(2ES15.7)" ) energy(line), intensity(line)
+
+                  line = line + 1
+
+*           Failed to read line corretly, possible comment - skipping
+               else if ( io .gt. 0 ) then
+                  cycle
+*           End of file
+               else if ( io .lt. 0 ) then
+                  exit
+               end if
+            end do
+
+            probability(1) = intensity(1)
+
+            do line = 2, bins
+               probability(line) = intensity(line) + probability(line - 1)
+            end do
+
+            write ( LUNOUT, * ) '#'
+            write ( LUNOUT, * ) '# End of SOBP data'
+            write ( LUNOUT, * ) '#'
+            write ( LUNOUT, * ) '# ------------------------------------------------'
+
+            probability = probability / probability(bins)
+
+            first_run = .false.
+
+         end if
+
+         random_probability = FLRNDM( xdummy )
+
+         do line = 1, bins
+            if (probability(line) .ge. random_probability) then
+               exit
+            end if
+         end do
+
+         sample = energy(line)
+
+         return
+      end

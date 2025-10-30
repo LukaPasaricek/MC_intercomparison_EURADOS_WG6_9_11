@@ -1,0 +1,12 @@
+$ Definicija dijela izvora za SOBP
+$ Prije ovog treba biti <source> s težinskim koeficijentom, a poslije ovog parametri: eg0, eg1, eg2 i eg3
+	proj = proton
+	s-type = 2					$ rectangular source which spans from x0 to x1, y0 to y1 and z0 to z1
+	x0 = 15.-5.			 		$ [cm]
+	x1 = 15.+5.
+	y0 = 15.-5.
+	y1 = 15.+5.
+	z0 = -50.
+	z1 = -50.
+	dir = 1.							$ spherical cosine angle [cos(theta)]; beam travels along the x-axis
+	e-type = 2			

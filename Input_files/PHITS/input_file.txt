@@ -1,0 +1,569 @@
+# lib(1) and lib(2) have to be changed to include the libraries the user wants to use.
+[ Title ]
+MC code comparison in Proton Therapy in Water Phantom
+
+[ Parameters ]
+ icntl    =           0     # (D=0) 3:ECH 5:NOR 6:SRC 7,8:GSH 11:DSH 12:DUMP
+ maxcas   =     1000000     # (D=10) number of particles per one batch
+ maxbch   =        1000     # (D=10) number of batches
+ negs     =           1     # (D=-1) =-1:original, =0:No, =1:EGS, =2:EGS(HE)
+ epstfl   =           1     # [EGS](D=0) 0:no, 1:consider density effect based on ICRU90
+ e-mode   =           0     # (D=0) 0: Normal, 1: Event generator mode Ver.1, 2: Ver.2
+ nucdata  =           1     # (D=1) 0: do not use, 1: use normal nuclear data
+ dmax(1)  =  200.000000     # (D=emin(1)) data max. energy of proton (MeV)
+ lib(1)   =         17h     # (D=51h) Extension for proton library
+ dmax(2)  =  200.000000     # (D=20.0) data max. energy of neutron (MeV)
+ lib(2)   =         03c     # (D=51c) Extension for high-energy neutron library
+ nspred   =           2     # (D=0) 0:no, 1:original, 2:Lynch(Moliere), 10:ATIMA
+ nedisp   =           1     # (D=0) 0: no, 1: with e straggling, 10: ATIMA
+ emin(1)  = 1.000000000E-03 # (D=1.0e-3) cut-off energy of proton (MeV)
+ emin(2)  = 1.000000000E-11 # (D=1.0e-11) cut-off energy of neutron (MeV)
+ emin(12) = 0.100000000     # (D=1.e+9) cut-off energy of electron (MeV)
+ emin(13) = 0.100000000     # (D=1.e+9) cut-off energy of positron (MeV)
+ emin(14) = 1.000000000E-03 # (D=1.0e-3) cut-off energy of photon (MeV)
+ istdev   =           1     # (D=0) 0:Auto, 1,2:Batch or History variance, <0:Restart mode
+ kmout    =           1     # (D=0) 1: Output library information in detail
+ file(6)  = phits.out       # (D=phits.out) general output file name
+
+[ Source ]
+  totfact =   1.0000        # (D=1.0) global factor
+
+ <Source> =  8.94350E-03    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   116.53        # center of Gaussian [MeV]
+      eg1 =   2.9132        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   113.61        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   119.44        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  1.83411E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   119.78        # center of Gaussian [MeV]
+      eg1 =   2.9946        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   116.79        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   122.78        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  1.89925E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   122.97        # center of Gaussian [MeV]
+      eg1 =   3.0744        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   119.90        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   126.05        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  1.97062E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   126.10        # center of Gaussian [MeV]
+      eg1 =   3.1525        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   122.95        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   129.25        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.04927E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   129.17        # center of Gaussian [MeV]
+      eg1 =   3.2293        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   125.94        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   132.40        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.13645E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   132.18        # center of Gaussian [MeV]
+      eg1 =   3.3046        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   128.88        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   135.49        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.23376E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   135.15        # center of Gaussian [MeV]
+      eg1 =   3.3786        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   131.77        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   138.52        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.34323E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   138.06        # center of Gaussian [MeV]
+      eg1 =   3.4515        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   134.61        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   141.51        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.46753E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   140.92        # center of Gaussian [MeV]
+      eg1 =   3.5231        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   137.40        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   144.45        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.61016E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   143.75        # center of Gaussian [MeV]
+      eg1 =   3.5937        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   140.15        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   147.34        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.77591E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   146.53        # center of Gaussian [MeV]
+      eg1 =   3.6631        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   142.86        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   150.19        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  2.97148E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   149.27        # center of Gaussian [MeV]
+      eg1 =   3.7316        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   145.53        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   153.00        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  3.20654E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   151.97        # center of Gaussian [MeV]
+      eg1 =   3.7992        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   148.17        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   155.77        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  3.49577E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   154.63        # center of Gaussian [MeV]
+      eg1 =   3.8658        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   150.77        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   158.50        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  3.86258E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   157.26        # center of Gaussian [MeV]
+      eg1 =   3.9316        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   153.33        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   161.19        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  4.34708E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   159.86        # center of Gaussian [MeV]
+      eg1 =   3.9965        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   155.86        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   163.86        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  5.02525E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   162.42        # center of Gaussian [MeV]
+      eg1 =   4.0606        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   158.36        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   166.48        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  6.06335E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   164.96        # center of Gaussian [MeV]
+      eg1 =   4.1239        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   160.83        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   169.08        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  7.92659E-02    # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   167.46        # center of Gaussian [MeV]
+      eg1 =   4.1865        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   163.28        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   171.65        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  0.12877        # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   169.94        # center of Gaussian [MeV]
+      eg1 =   4.2484        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   165.69        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   174.19        # maximum cutoff energy of Gaussian [MeV]
+
+ <Source> =  0.27010        # weight of this sub-source
+   s-type =   2             # rectangular-solid source
+     proj =  proton         # kind of incident particle         
+       x0 =   10.000        # minimum position of x-axis [cm]
+       x1 =   20.000        # maximum position of x-axis [cm]
+       y0 =   10.000        # minimum position of y-axis [cm]
+       y1 =   20.000        # maximum position of y-axis [cm]
+       z0 =  -50.000        # minimum position of z-axis [cm]
+       z1 =  -50.000        # maximum position of z-axis [cm]
+      dir =   1.0000        # z-direction of beam [cosine]
+   e-type =   2             # Gaussian energy distribution
+      eg0 =   172.39        # center of Gaussian [MeV]
+      eg1 =   4.3096        # Full Width at Half Maximum of Gaussian [MeV]
+      eg2 =   168.08        # minimum cutoff energy of Gaussian [MeV]
+      eg3 =   176.70        # maximum cutoff energy of Gaussian [MeV]
+
+[ Material ]
+MAT[ 1 ]  gas=1 
+          14N        -7.5527000E-01
+         40Ar        -1.2820000E-02
+          16O        -2.3178000E-01
+          12C        -1.2000000E-04
+MAT[ 2 ] 
+           1H        -1.1189400E-01
+          16O        -8.8810600E-01
+MAT[ 3 ] 
+           1H        -8.0540000E-02
+          12C        -5.9985000E-01
+          16O        -3.1962000E-01
+
+[ Cell ]
+ 9999       -1                 +30 
+ 999         0                 -30 +31 
+ 200         2 -9.9800000E-01  -31 +101 +102 +104 +105 +107 +108 
+ 1001        2 -9.9800000E-01  -101 
+ 1002        2 -9.9800000E-01  -102 
+ 1004        2 -9.9800000E-01  -104 
+ 1005        2 -9.9800000E-01  -105 
+ 1007        2 -9.9800000E-01  -107 
+ 1008        2 -9.9800000E-01  -108 
+
+[ Surface ]
+ 30            so    1.5000000E+02
+ 31            rpp   0.0000000E+00  6.0000000E+01  0.0000000E+00
+                     3.0000000E+01  0.0000000E+00  3.0000000E+01
+ 101           s     2.4000000E+01  1.5000000E+01  1.5000000E+01
+                     5.0000000E-01
+ 102           s     3.4000000E+01  1.5000000E+01  1.5000000E+01
+                     5.0000000E-01
+ 104           s     2.4000000E+01  1.5000000E+01  2.5000000E+01
+                     5.0000000E-01
+ 105           s     3.4000000E+01  1.5000000E+01  2.5000000E+01
+                     5.0000000E-01
+ 107           s     1.5000000E+01  1.5000000E+01  1.5000000E+01
+                     5.0000000E-01
+ 108           s     1.5000000E+01  1.5000000E+01  2.5000000E+01
+                     5.0000000E-01
+
+[ Mat Name Color ]
+   mat     name     size          color   # HSB color value
+     0     void     1.00      lightgray   # { -0.800  1.000  1.000 }
+     1      Air     1.00     pastelblue   # {  0.250  0.400  1.000 }
+     2    Water     1.00           blue   # {  0.200  1.000  1.000 }
+     3     PMMA     1.00          white   # { -1.000  1.000  1.000 }
+
+[ T-Deposit ]
+    title = Dose absorbed along the z-axis
+     mesh =  xyz            # mesh type is xyz scoring mesh
+   x-type =    2            # x-mesh is linear given by xmin, xmax and nx
+     xmin =   14.00000      # minimum value of x-mesh points
+     xmax =   16.00000      # maximum value of x-mesh points
+#    xdel =   2.000000      # mesh width of x-mesh points
+       nx =      1          # number of x-mesh points
+#    data = ( x(i), i = 1, nx + 1 )
+#           1.40000E+01  1.60000E+01
+   y-type =    2            # y-mesh is linear given by ymin, ymax and ny
+     ymin =   14.00000      # minimum value of y-mesh points
+     ymax =   16.00000      # maximum value of y-mesh points
+#    ydel =   2.000000      # mesh width of y-mesh points
+       ny =      1          # number of y-mesh points
+#    data = ( y(i), i = 1, ny + 1 )
+#           1.40000E+01  1.60000E+01
+   z-type =    4            # z-mesh is linear given by zmin, zmax and zdel
+     zmin =   0.000000      # minimum value of z-mesh points
+     zmax =   30.00000      # maximum value of z-mesh points
+     zdel =  0.1000000      # mesh width of z-mesh points
+#      nz =  300            # number of z-mesh points
+#    data = ( z(i), i = 1, nz + 1 )
+#           0.00000E+00  1.00000E-01  2.00000E-01  3.00000E-01  4.00000E-01
+#           5.00000E-01  6.00000E-01  7.00000E-01  8.00000E-01  9.00000E-01
+#           1.00000E+00  1.10000E+00  1.20000E+00  1.30000E+00  1.40000E+00
+#           1.50000E+00  1.60000E+00  1.70000E+00  1.80000E+00  1.90000E+00
+#           2.00000E+00  2.10000E+00  2.20000E+00  2.30000E+00  2.40000E+00
+#           2.50000E+00  2.60000E+00  2.70000E+00  2.80000E+00  2.90000E+00
+#           3.00000E+00  3.10000E+00  3.20000E+00  3.30000E+00  3.40000E+00
+#           3.50000E+00  3.60000E+00  3.70000E+00  3.80000E+00  3.90000E+00
+#           4.00000E+00  4.10000E+00  4.20000E+00  4.30000E+00  4.40000E+00
+#           4.50000E+00  4.60000E+00  4.70000E+00  4.80000E+00  4.90000E+00
+#           5.00000E+00  5.10000E+00  5.20000E+00  5.30000E+00  5.40000E+00
+#           5.50000E+00  5.60000E+00  5.70000E+00  5.80000E+00  5.90000E+00
+#           6.00000E+00  6.10000E+00  6.20000E+00  6.30000E+00  6.40000E+00
+#           6.50000E+00  6.60000E+00  6.70000E+00  6.80000E+00  6.90000E+00
+#           7.00000E+00  7.10000E+00  7.20000E+00  7.30000E+00  7.40000E+00
+#           7.50000E+00  7.60000E+00  7.70000E+00  7.80000E+00  7.90000E+00
+#           8.00000E+00  8.10000E+00  8.20000E+00  8.30000E+00  8.40000E+00
+#           8.50000E+00  8.60000E+00  8.70000E+00  8.80000E+00  8.90000E+00
+#           9.00000E+00  9.10000E+00  9.20000E+00  9.30000E+00  9.40000E+00
+#           9.50000E+00  9.60000E+00  9.70000E+00  9.80000E+00  9.90000E+00
+#           1.00000E+01  1.01000E+01  1.02000E+01  1.03000E+01  1.04000E+01
+#           1.05000E+01  1.06000E+01  1.07000E+01  1.08000E+01  1.09000E+01
+#           1.10000E+01  1.11000E+01  1.12000E+01  1.13000E+01  1.14000E+01
+#           1.15000E+01  1.16000E+01  1.17000E+01  1.18000E+01  1.19000E+01
+#           1.20000E+01  1.21000E+01  1.22000E+01  1.23000E+01  1.24000E+01
+#           1.25000E+01  1.26000E+01  1.27000E+01  1.28000E+01  1.29000E+01
+#           1.30000E+01  1.31000E+01  1.32000E+01  1.33000E+01  1.34000E+01
+#           1.35000E+01  1.36000E+01  1.37000E+01  1.38000E+01  1.39000E+01
+#           1.40000E+01  1.41000E+01  1.42000E+01  1.43000E+01  1.44000E+01
+#           1.45000E+01  1.46000E+01  1.47000E+01  1.48000E+01  1.49000E+01
+#           1.50000E+01  1.51000E+01  1.52000E+01  1.53000E+01  1.54000E+01
+#           1.55000E+01  1.56000E+01  1.57000E+01  1.58000E+01  1.59000E+01
+#           1.60000E+01  1.61000E+01  1.62000E+01  1.63000E+01  1.64000E+01
+#           1.65000E+01  1.66000E+01  1.67000E+01  1.68000E+01  1.69000E+01
+#           1.70000E+01  1.71000E+01  1.72000E+01  1.73000E+01  1.74000E+01
+#           1.75000E+01  1.76000E+01  1.77000E+01  1.78000E+01  1.79000E+01
+#           1.80000E+01  1.81000E+01  1.82000E+01  1.83000E+01  1.84000E+01
+#           1.85000E+01  1.86000E+01  1.87000E+01  1.88000E+01  1.89000E+01
+#           1.90000E+01  1.91000E+01  1.92000E+01  1.93000E+01  1.94000E+01
+#           1.95000E+01  1.96000E+01  1.97000E+01  1.98000E+01  1.99000E+01
+#           2.00000E+01  2.01000E+01  2.02000E+01  2.03000E+01  2.04000E+01
+#           2.05000E+01  2.06000E+01  2.07000E+01  2.08000E+01  2.09000E+01
+#           2.10000E+01  2.11000E+01  2.12000E+01  2.13000E+01  2.14000E+01
+#           2.15000E+01  2.16000E+01  2.17000E+01  2.18000E+01  2.19000E+01
+#           2.20000E+01  2.21000E+01  2.22000E+01  2.23000E+01  2.24000E+01
+#           2.25000E+01  2.26000E+01  2.27000E+01  2.28000E+01  2.29000E+01
+#           2.30000E+01  2.31000E+01  2.32000E+01  2.33000E+01  2.34000E+01
+#           2.35000E+01  2.36000E+01  2.37000E+01  2.38000E+01  2.39000E+01
+#           2.40000E+01  2.41000E+01  2.42000E+01  2.43000E+01  2.44000E+01
+#           2.45000E+01  2.46000E+01  2.47000E+01  2.48000E+01  2.49000E+01
+#           2.50000E+01  2.51000E+01  2.52000E+01  2.53000E+01  2.54000E+01
+#           2.55000E+01  2.56000E+01  2.57000E+01  2.58000E+01  2.59000E+01
+#           2.60000E+01  2.61000E+01  2.62000E+01  2.63000E+01  2.64000E+01
+#           2.65000E+01  2.66000E+01  2.67000E+01  2.68000E+01  2.69000E+01
+#           2.70000E+01  2.71000E+01  2.72000E+01  2.73000E+01  2.74000E+01
+#           2.75000E+01  2.76000E+01  2.77000E+01  2.78000E+01  2.79000E+01
+#           2.80000E+01  2.81000E+01  2.82000E+01  2.83000E+01  2.84000E+01
+#           2.85000E+01  2.86000E+01  2.87000E+01  2.88000E+01  2.89000E+01
+#           2.90000E+01  2.91000E+01  2.92000E+01  2.93000E+01  2.94000E+01
+#           2.95000E+01  2.96000E+01  2.97000E+01  2.98000E+01  2.99000E+01
+#           3.00000E+01
+     unit =    0            # unit is [Gy/source]
+   letmat =    0            # (D=0) mat ID for LET, 0:real mat, <0: electron for H2O
+  dedxfnc =    0            # (D=0) user defined multiplier, 0(no), 1, 2
+ material =  all            # (D=all) number of specific material
+   output =  dose           # total deposit energy
+  deposit =    0            # (D=0) 0-> total deposit dist, 1-> each process
+     axis =     z           # axis of output
+     file = D-z.out         # file name of output for the above axis
+     part =  proton     all      
+# kf/name :  2212       0        
+    gshow =    3            # 0: no 1:bnd, 2:bnd+mat, 3:bnd+reg 4:bnd+lat 5:bmp style
+    resol =    1            # (D=1) resolution of gshow or rshow
+    width = 0.5000000       # (D=0.5) width of lines for gshow or rshow
+   epsout =    1            # (D=0) generate eps file by ANGEL
+#    used :        main (  %)        temp (  %)       total (  %)
+#  memory :         308 (  0)           0 (  0)         308 (  0)
+
+[ T-Track ]
+    title = Fluence in Water Spheres
+     mesh =  reg            # mesh type is region-wise
+      reg = 1001 1002 1004 1005 1007 1008
+   volume                   # combined, lattice or level structure 
+   non     reg      vol     # reg definition
+    1     1001   5.2360E-01 # 1001
+    2     1002   5.2360E-01 # 1002
+    3     1004   5.2360E-01 # 1004
+    4     1005   5.2360E-01 # 1005
+    5     1007   5.2360E-01 # 1007
+    6     1008   5.2360E-01 # 1008
+   e-type =    3            # e-mesh is log given by emin, emax and ne
+     emin =  8.9100000E-10  # minimum value of e-mesh points
+     emax =   242.0000      # maximum value of e-mesh points
+#    edel =  0.2309440      # mesh width of e-mesh points
+       ne =    114          # number of e-mesh points
+#    data = ( e(i), i = 1, ne + 1 )
+#           8.91000E-10  1.12247E-09  1.41408E-09  1.78144E-09  2.24424E-09
+#           2.82726E-09  3.56175E-09  4.48706E-09  5.65274E-09  7.12126E-09
+#           8.97129E-09  1.13019E-08  1.42380E-08  1.79369E-08  2.25967E-08
+#           2.84671E-08  3.58625E-08  4.51792E-08  5.69163E-08  7.17024E-08
+#           9.03299E-08  1.13797E-07  1.43360E-07  1.80603E-07  2.27522E-07
+#           2.86629E-07  3.61092E-07  4.54900E-07  5.73077E-07  7.21956E-07
+#           9.09512E-07  1.14579E-06  1.44346E-06  1.81845E-06  2.29086E-06
+#           2.88601E-06  3.63576E-06  4.58029E-06  5.77019E-06  7.26922E-06
+#           9.15768E-06  1.15367E-05  1.45339E-05  1.83096E-05  2.30662E-05
+#           2.90586E-05  3.66076E-05  4.61179E-05  5.80988E-05  7.31922E-05
+#           9.22067E-05  1.16161E-04  1.46338E-04  1.84355E-04  2.32249E-04
+#           2.92584E-04  3.68594E-04  4.64351E-04  5.84984E-04  7.36957E-04
+#           9.28410E-04  1.16960E-03  1.47345E-03  1.85623E-03  2.33846E-03
+#           2.94597E-03  3.71130E-03  4.67545E-03  5.89008E-03  7.42026E-03
+#           9.34796E-03  1.17764E-02  1.48358E-02  1.86900E-02  2.35455E-02
+#           2.96623E-02  3.73683E-02  4.70761E-02  5.93059E-02  7.47130E-02
+#           9.41225E-02  1.18575E-01  1.49379E-01  1.88186E-01  2.37074E-01
+#           2.98663E-01  3.76253E-01  4.73999E-01  5.97139E-01  7.52269E-01
+#           9.47699E-01  1.19390E+00  1.50406E+00  1.89480E+00  2.38705E+00
+#           3.00718E+00  3.78841E+00  4.77259E+00  6.01246E+00  7.57443E+00
+#           9.54218E+00  1.20211E+01  1.51441E+01  1.90783E+01  2.40347E+01
+#           3.02786E+01  3.81447E+01  4.80542E+01  6.05382E+01  7.62653E+01
+#           9.60781E+01  1.21038E+02  1.52482E+02  1.92096E+02  2.42000E+02
+     unit =    1            # unit is [1/cm^2/source]
+ material =  all            # (D=all) number of specific material
+     axis =     eng            # axis of output
+     file = fluence-energy_reg.out  # file name of output for the above axis
+     part =  neutron  
+# kf/name :  2112     
+    gshow =    3            # 0: no 1:bnd, 2:bnd+mat, 3:bnd+reg 4:bnd+lat 5:bmp style
+    resol =    1            # (D=1) resolution of gshow or rshow
+    width = 0.5000000       # (D=0.5) width of lines for gshow or rshow
+   epsout =    1            # (D=0) generate eps file by ANGEL
+#    used :        main (  %)        temp (  %)       total (  %)
+#  memory :         134 (  0)           0 (  0)         134 (  0)

@@ -1,0 +1,274 @@
+#Materials definition
+
+##defining Air (dry)
+sv:Ma/Aird/Components = 4 "Carbon" "Argon" "Oxygen" "Nitrogen"
+uv:Ma/Aird/Fractions = 4 0.00012 0.01282 0.23178 0.75527 
+d:Ma/Aird/Density = 0.001205 g/cm3
+
+##defining PMMA
+sv:Ma/Lucite/Components = 3 "Hydrogen" "Carbon" "Oxygen"
+uv:Ma/Lucite/Fractions = 3 0.080538 0.599848 0.319614
+d:Ma/Lucite/Density = 1.180 g/cm3
+d:Ma/Lucite/MeanExcitationEnergy = 74.0 eV
+s:Ma/Lucite/DefaultColor = "grey"
+
+#Creating the world, 3 times bigger than phantom 
+   
+s:Ge/World/Material = "Aird"
+d:Ge/World/HLX = 90.0 cm 
+d:Ge/World/HLY = 90.0 cm
+d:Ge/World/HLZ = 90.0 cm
+d:Ge/World/TransX = 0. cm
+d:Ge/World/TransY = 0. cm
+d:Ge/World/TransZ = 0. cm
+d:Ge/World/RotX = 0. deg
+d:Ge/World/RotY = 0. deg
+d:Ge/World/RotZ = 0. deg
+b:Ge/World/Invisible = "FALSE"
+s:Ge/World/Color = "white"
+s:Ge/World/DrawingStyle = "WireFrame"
+
+#Creating the Phantom
+####group##### 
+s:Ge/MyGroup/Type = "Group"
+s:Ge/MyGroup/Parent = "World"
+dc:Ge/MyGroup/RotX = 0. deg
+d:Ge/MyGroup/RotY = 0. deg
+d:Ge/MyGroup/RotZ = 0. deg
+d:Ge/MyGroup/TransZ = 0. cm
+##################
+
+####Wall####
+s:Ge/Wall/Type = "TsBox"
+s:Ge/Wall/Material = "Lucite"
+s:Ge/Wall/Parent = "MyGroup"
+d:Ge/Wall/HLX = 15.0 cm
+d:Ge/Wall/HLY = 30.0 cm
+d:Ge/Wall/HLZ = 15.0 cm
+d:Ge/Wall/TransX = 0. cm
+d:Ge/Wall/TransY = 0. cm
+d:Ge/Wall/TransZ = 0. cm
+dc:Ge/Wall/RotX = 0. deg
+d:Ge/Wall/RotY = 0. deg
+d:Ge/Wall/RotZ = 0. deg
+s:Ge/Wall/DrawingStyle = "WireFrame"
+
+###Phantom####
+s:Ge/Phantom/Type = "TsBox"
+s:Ge/Phantom/Material = "G4_WATER"
+s:Ge/Phantom/Parent = "Wall"
+d:Ge/Phantom/HLX = 13.5 cm
+d:Ge/Phantom/HLY = 28.5 cm
+d:Ge/Phantom/HLZ = 13.5 cm
+d:Ge/Phantom/TransX =0. cm
+d:Ge/Phantom/TransY = 0. cm
+d:Ge/Phantom/TransZ = 0. cm
+s:Ge/Phantom/Color = "magenta"
+s:Ge/Phantom/DrawingStyle = "WireFrame"#"Solid"
+
+# Check beam profile
+s:Ge/TargetP/Type     = "TsBox"
+s:Ge/TargetP/Parent   = "World"
+d:Ge/TargetP/HLX      = 15 cm
+d:Ge/TargetP/HLY      = 1 cm
+d:Ge/TargetP/HLZ      = 1 cm
+i:Ge/TargetP/XBins    = 300
+i:Ge/TargetP/YBins    = 1
+i:Ge/TargetP/ZBins    = 1
+d:Ge/TargetPTransX   = 0 cm
+d:Ge/TargetP/TransY   = 15.0 cm
+d:Ge/TargetP/TransZ   = 0. cm
+s:Ge/TargetP/Color    = "red"
+b:Ge/TargetP/IsParallel = "True"
+
+#######Working points####
+##Point 1###
+s:Ge/p_one/Type = "TsSphere"
+s:Ge/p_one/Parent = "Phantom"
+s:Ge/p_one/Material = "G4_WATER"
+d:Ge/p_one/RMax = 0.5 cm
+d:Ge/p_one/TransX = 0 cm
+d:Ge/p_one/TransY = 6 cm
+d:Ge/p_one/TransZ = 0. cm
+s:Ge/p_one/Color = "red"
+s:Ge/p_one/DrawingStyle = "Solid"
+
+##Point 2###
+s:Ge/p_two/Type = "TsSphere"
+s:Ge/p_two/Parent = "Phantom"
+s:Ge/p_two/Material = "G4_WATER"
+d:Ge/p_two/RMax = 0.5 cm
+d:Ge/p_two/TransX = 0 cm
+d:Ge/p_two/TransY = -4 cm
+d:Ge/p_two/TransZ = 0. cm
+s:Ge/p_two/Color = "red"
+s:Ge/p_two/DrawingStyle = "Solid"
+
+##Point 3###
+s:Ge/p_three/Type = "TsSphere"
+s:Ge/p_three/Parent = "Phantom"
+s:Ge/p_three/Material = "G4_WATER"
+d:Ge/p_three/RMax = 0.5 cm
+d:Ge/p_three/TransX = 0 cm
+d:Ge/p_three/TransY = -19 cm
+d:Ge/p_three/TransZ = 0. cm
+s:Ge/p_three/Color = "red"
+s:Ge/p_three/DrawingStyle = "Solid"
+
+##Point 4###
+s:Ge/p_four/Type = "TsSphere"
+s:Ge/p_four/Parent = "Phantom"
+s:Ge/p_four/Material = "G4_WATER"
+d:Ge/p_four/RMax = 0.5 cm
+d:Ge/p_four/TransX = 10 cm
+d:Ge/p_four/TransY = 6 cm
+d:Ge/p_four/TransZ = 0. cm
+s:Ge/p_four/Color = "red"
+s:Ge/p_four/DrawingStyle = "Solid"
+
+##Point 5###
+s:Ge/p_five/Type = "TsSphere"
+s:Ge/p_five/Parent = "Phantom"
+s:Ge/p_five/Material = "G4_WATER"
+d:Ge/p_five/RMax = 0.5 cm
+d:Ge/p_five/TransX = 10 cm
+d:Ge/p_five/TransY = -4 cm
+d:Ge/p_five/TransZ = 0. cm
+s:Ge/p_five/Color = "red"
+s:Ge/p_five/DrawingStyle = "Solid"
+
+##Point 6###
+s:Ge/p_six/Type = "TsSphere"
+s:Ge/p_six/Parent = "Phantom"
+s:Ge/p_six/Material = "G4_WATER"
+d:Ge/p_six/RMax = 0.5 cm
+d:Ge/p_six/TransX = 10 cm
+d:Ge/p_six/TransY = -19 cm
+d:Ge/p_six/TransZ = 0. cm
+s:Ge/p_six/Color = "red"
+s:Ge/p_six/DrawingStyle = "Solid"
+
+
+###Beam entrance### 
+s:Ge/BE/Type= "TsBox"
+s:Ge/BE/Material= "G4_WATER"
+s:Ge/BE/Parent="Wall"
+d:Ge/BE/HLX= 5.5 mm
+d:Ge/BE/HLY= 6.0 cm
+d:Ge/BE/HLZ= 6.0 cm
+d:Ge/BE/TransX = -14.05 cm
+d:Ge/BE/TransY = 15.0 cm
+d:Ge/BE/TransZ = 0. cm
+s:Ge/BE/Color = "blue"
+s:Ge/BE/DrawingStyle = "Solid"
+
+#Creating Source#
+# Position of Source
+
+s:Ge/BP/Parent= "World"
+s:Ge/BP/Type= "Group"
+d:Ge/BP/TransX = -65.0 cm
+d:Ge/BP/TransY = 15.0 cm
+d:Ge/BP/TransZ = 0. cm
+d:Ge/BP/RotX= 0. deg
+d:Ge/BP/RotY= -90. deg
+d:Ge/BP/RotZ= 0. deg
+s:Ge/BP/Color = "white"
+s:Ge/BP/DrawingStyle = "Solid"
+
+# time feature
+b:Tf/RandomizeTimeDistribution = "False" # Causes each history to be at a different time sampled from timeline
+d:Tf/TimelineStart = 0 s
+d:Tf/TimelineEnd = 1000.0 ms
+i:Tf/NumberOfSequentialTimes = 210
+i:Tf/Verbosity = 0
+
+#beam characteristics   
+s:So/RB/Type = "Beam" 
+s:So/RB/Component = "BP"
+s:So/RB/BeamParticle = "proton"
+d:So/RB/BeamEnergy = Tf/BeamEnergy/Value MeV
+s:Tf/BeamEnergy/Function = "Step"
+dv:Tf/BeamEnergy/Times = 21
+8.943505112	27.28463479	46.2770963	65.98333114	86.47600551	107.840471	130.1780338	153.6103797	178.2856939	204.3873342	232.1464834	261.8612459	293.9266746	328.8844192	367.5101849	410.9810318	461.2334826	521.8670053	601.1329233	729.8984354	1000 ms
+dv:Tf/BeamEnergy/Values = 21
+116.5273484	119.7841125	122.9740742	126.1015513	129.170408	132.1841199	135.1458267	138.0583763	140.9243616	143.7461517	146.525918	149.265657	151.9672092	154.6322762	157.2624346	159.8591487	162.4237818	164.9576053	167.4618074	169.9375005	172.3857282 MeV
+u:So/RB/BeamEnergySpread = 1.06 
+s:So/RB/BeamPositionDistribution = "Flat" 
+s:So/RB/BeamPositionCutoffShape = "Rectangle" 
+d:So/RB/BeamPositionCutoffX = 5 cm # X extent of position (if Flat or Gaussian)
+d:So/RB/BeamPositionCutoffY = 5 cm # Y extent of position (if Flat or Gaussian)
+s:So/RB/BeamAngularDistribution = "None"  
+ic:So/RB/NumberOfHistoriesInRun = 1000000
+
+##PHYSICS 
+s:Ph/ListName = "Phan_Phys"
+s:Ph/Phan_Phys/Type = "Geant4_Modular"
+sv:Ph/Phan_Phys/Modules = 7 "g4em-standard_opt4" "g4h-phy_QGSP_BIC_AllHP" "g4decay" "g4ion-binarycascade" "g4h-elastic_HP" "g4stopping" "g4radioactivedecay"
+d:Ph/Phan_Phys/EMRangeMin= 10. eV
+d:Ph/Phan_Phys/EMRangeMax= 250 MeV
+ 
+
+##Scoring 
+
+###Dose to medium to wall with z bins 
+s:Sc/Sc_TargetP/Quantity                  = "DoseToMedium"
+s:Sc/Sc_TargetP/Component                 = "TargetP"
+sv:Sc/Sc_TargetP/Report = 2 "Mean" "Standard_Deviation"
+b:Sc/Sc_TargetP/OutputToConsole           = "F"
+s:Sc/Sc_TargetP/IfOutputFileAlreadyExists = "Overwrite"
+s:Sc/Sc_TargetP/OutputFile = "/scratch/s1/mdsainth/topas/SOBP/Jette/SOBP_JetteProfileOOFAll"
+
+##Neutron fluence to the different points
+##point 1 to 6
+#with fluence and logaritmic bins 
+s:Sc/EnergySpectrum/Quantity = "Fluence"
+#s:Sc/EnergySpectrum/Component= 6 "p_one" "p_two" "p_three" "p_four" "p_five" "p_six"
+s:Sc/EnergySpectrum/Component= "p_one" 
+s:Sc/EnergySpectrum/OutputFile = "/scratch/s1/mdsainth/topas/SOBP/Jette/SOBP_JetteNeutronAll"
+s:Sc/EnergySpectrum/OutputType = "csv"
+sv:Sc/EnergySpectrum/OnlyIncludeParticlesNamed = 1 "neutron"
+s:Sc/EnergySpectrum/IfOutputFileAlreadyExists = "Overwrite"
+sv:Sc/EnergySpectrum/Report = 2 "Mean" "Standard_Deviation"
+s:Sc/EnergySpectrum/EBinEnergy = "PreStep"
+i:Sc/EnergySpectrum/EBins = 114
+d:Sc/EnergySpectrum/EBinMin = 8.91e-10 MeV
+d:Sc/EnergySpectrum/EBinMax = 2.20e+02 MeV
+b:Sc/EnergySpectrum/EBinLog = "True"
+
+# Score ambient dose equivalent for neutrons
+sv:Sc/scorerAmbDosePerSource/OnlyIncludeParticlesNamed = 1 "neutron"
+s:Sc/scorerAmbDosePerSource/Quantity                   = "AmbientDoseEquivalent"
+s:Sc/scorerAmbDosePerSource/Component                  =  "p_one" 
+s:Sc/scorerAmbDosePerSource/OutputFile                 = "/scratch/s1/mdsainth/topas/SOBP/Jette/SOBP_JetteNeutronDoseEquivalentAll"
+b:Sc/scorerAmbDosePerSource/OutputToConsole            = "True"
+s:Sc/scorerAmbDosePerSource/IfOutputFileAlreadyExists  = "Overwrite"
+s:Sc/scorerAmbDosePerSource/EBinEnergy = "PreStep"
+s:Sc/scorerAmbDosePerSource/OutputType = "csv"
+i:Sc/scorerAmbDosePerSource/EBins = 114
+d:Sc/scorerAmbDosePerSource/EBinMin = 8.91e-10 MeV
+d:Sc/scorerAmbDosePerSource/EBinMax = 2.20e+02 MeV
+b:Sc/scorerAmbDosePerSource/EBinLog = "True"
+sv:Sc/scorerAmbDosePerSource/Report = 2 "Mean" "Standard_Deviation"
+
+# Set the fluence-to-dose conversion factors.
+s:Sc/scorerAmbDosePerSource/GetAmbientDoseEquivalentForParticleNamed = "neutron"
+dv:Sc/scorerAmbDosePerSource/FluenceToDoseConversionEnergies = 114
+1.01E-09 1.27E-09 1.60E-09 2.01E-09 2.53E-09 3.19E-09 4.01E-09 5.05E-09 6.35E-09 8.00E-09 1.01E-08 1.27E-08 1.60E-08 2.01E-08 2.53E-08
+3.19E-08 4.01E-08 5.05E-08 6.35E-08 8.00E-08 1.01E-07 1.27E-07 1.60E-07 2.01E-07 2.53E-07 3.19E-07 4.01E-07 5.05E-07 6.35E-07 8.00E-07
+1.01E-06 1.27E-06 1.60E-06 2.01E-06 2.53E-06 3.19E-06 4.01E-06 5.05E-06 6.35E-06 8.00E-06 1.01E-05 1.27E-05
+1.60E-05 2.01E-05 2.53E-05 3.19E-05 4.01E-05 5.05E-05 6.35E-05 8.00E-05 1.01E-04 1.27E-04 1.60E-04 2.01E-04 2.53E-04 3.19E-04 4.01E-04 5.05E-04 6.35E-04 8.00E-04 1.01E-03 1.27E-03 1.60E-03 2.01E-03 2.53E-03 3.19E-03 4.01E-03 5.05E-03 6.35E-03 8.00E-03 1.01E-02 1.27E-02 1.60E-02 2.01E-02 2.53E-02 3.19E-02 4.01E-02 5.05E-02 6.35E-02 8.00E-02 1.01E-01 1.27E-01 1.60E-01 2.01E-01 2.53E-01 3.19E-01 4.01E-01 5.05E-01 6.35E-01 8.00E-01 1.01E+00 1.27E+00 1.60E+00 2.01E+00 2.53E+00 3.19E+00 4.01E+00 5.05E+00 6.35E+00 8.00E+00 1.01E+01 1.27E+01 1.60E+01 2.01E+01 2.53E+01 3.19E+01 4.01E+01 5.05E+01 6.35E+01 8.00E+01 1.01E+02 1.27E+02 1.60E+02 2.01E+02 MeV
+dv:Sc/scorerAmbDosePerSource/FluenceToDoseConversionValues   = 114
+1.62657E-09 1.45172E-09	1.28987E-09 1.15165E-09	1.02377E-09	9.14628E-10	8.13519E-10	7.26952E-10	6.4646E-10	5.77136E-10	5.12707E-10	4.57227E-10	4.06323E-10	3.63547E-10	3.24463E-10	2.91856E-10	2.60691E-10	2.32547E-10	2.0648E-10	1.84186E-10	1.63637E-10	1.462E-10	1.3005E-10	1.16272E-10	1.03516E-10	9.2586E-11	8.24158E-11	7.36477E-11	6.5479E-11	5.84217E-11	5.19069E-11	4.63607E-11	4.12451E-11	3.68852E-11	3.28293E-11	2.93436E-11	2.60996E-11	2.33088E-11	2.07324E-11	1.85345E-11	1.65277E-11	1.48184E-11	1.32492E-11	1.19386E-11	1.07504E-11	9.73578E-12	8.90652E-12	8.14152E-12	7.58386E-12	7.32151E-12	7.06528E-12	7.17225E-12	7.34917E-12	7.83436E-12	9.01495E-12	1.04428E-11	1.25944E-11	1.56845E-11	1.99095E-11	2.58341E-11	3.37584E-11	4.44876E-11	5.93205E-11	7.96534E-11	1.07534E-10	1.44053E-10	1.85359E-10	2.3225E-10	2.90423E-10	3.62944E-10	5.95071E-10	9.88036E-10	1.36852E-09	1.87894E-09	2.53903E-09	3.41746E-09	4.53869E-09	6.00982E-09	7.84242E-09	9.99291E-09	1.24609E-08	1.51813E-08	1.80686E-08	2.10068E-08	2.42262E-08	2.77374E-08	3.01934E-08	3.12546E-08	3.34857E-08	3.74558E-08	3.89993E-08	3.74524E-08	3.62021E-08	3.49525E-08	3.47032E-08	3.56365E-08	3.51637E-08	3.32871E-08	3.28474E-08	3.55277E-08	4.00186E-08	4.67838E-08	5.29693E-08	5.46753E-08	5.43444E-08	5.35318E-08	5.11279E-08	4.70123E-08	4.35342E-08	4.05251E-08	4.06842E-08	4.21599E-08	4.01274E-08	4.36706E-08 Sv*mm2
+
+
+#Visual 
+#sv:Gr/MyGraphic1/ColorByParticleTypeNames = 4 "e-" "gamma" "proton" "neutron" 
+# any number of particle names
+#sv:Gr/MyGraphic1/ColorByParticleTypeColors = 4 "red" "green" "blue" "yellow" # for each particle type above. All other particles will be set to grey.
+
+#s:Gr/ViewA/Type = "OpenGL"
+#b:Gr/ViewA/IncludeAxes = "True"
+#d:Gr/ViewA/AxesSize = 30. cm
+#i:Ge/ViewA/HLX = 2
+#Ts/UseQt="True"

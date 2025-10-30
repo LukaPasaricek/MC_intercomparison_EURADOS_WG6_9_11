@@ -1,0 +1,140 @@
+TITLE
+Eurados SOBP intercomparison
+#define SOBP jette
+#define SOBPfile
+!#define Range 20
+!#define Fraction 0.5
+!#define Interval 20
+!#define Alpha 0.0022
+!#define P0 1.77
+!#define P 1.55
+!#define Natural
+#define Simple
+#define Neutron
+DEFAULTS                                                              PRECISIO
+FLUKAFIX        0.01                      HYDROGEN  @LASTMAT
+PHOTONUC           1                      HYDROGEN  @LASTMAT          ELECTNUC
+BEAM            -0.2                                                  PROTON
+#if SOBPfile
+SOURCE                                                                $SOBP
+#else
+SOURCE        $Range $Fraction $Interval    $Alpha       $P0        $P$SOBP
+#endif
+BEAMPOS                            -55.0
+GEOBEGIN                                                              COMBNAME
+    0    0          
+SPH blkbody    0.0 0.0 0.0 100000.0
+SPH void       0.0 0.0 0.0 10000.0
+RPP src        -6.0 6.0 -6.0 6.0 -60.0 -50.0
+RPP outwall    -45.0 15.0 -15.0 15.0 0.0 30.0
+RPP inwall     -43.5 13.5 -13.5 20.0 1.5 28.5
+RPP window     -6.0 6.0 -6.0 6.0 0.4 2.0
+SPH sph_01     -9.0 0.0 15.0 0.5
+SPH sph_02     -19.0 0.0 15.0 0.5
+SPH sph_03     -34.0 0.0 15.0 0.5
+SPH sph_04     -9.0 0.0 25.0 0.5
+SPH sph_05     -19.0 0.0 25.0 0.5
+SPH sph_06     -34.0 0.0 25.0 0.5
+SPH sph_07     0.0 0.0 15.0 0.5
+SPH sph_08     0.0 0.0 25.0 0.5
+END
+BLKBODY      5 +blkbody -void
+SRC          5 +src
+VOID         5 +void -outwall -src
+WALL         5 +outwall -inwall -window
+#if Neutron
+WATER        5 +outwall +inwall -sph_01 -sph_02 -sph_03 -sph_04 -sph_05 -sph_06 -sph_07 -sph_08
+               | +window -inwall
+SPH_01       5 +sph_01
+SPH_02       5 +sph_02
+SPH_03       5 +sph_03
+SPH_04       5 +sph_04
+SPH_05       5 +sph_05
+SPH_06       5 +sph_06
+SPH_07       5 +sph_07
+SPH_08       5 +sph_08
+#else
+WATER        5 +outwall +inwall
+               | +window -inwall
+#endif
+END
+GEOEND
+LOW-PWXS                                                              ENDF-VIII0
+MATERIAL           7           0.0011653                            14N14
+MATERIAL          18            0.001662                            40Ar40
+MATERIAL           8           0.0013315                            16O16
+MATERIAL           6                2.26                            12C12
+MATERIAL           1          8.3748E-05                             1H1_WB
+LOW-PWXS               h_water               H1_WB
+MATERIAL           1          8.3748E-05                             1H1_CB
+LOW-PWXS            h_polyethy               H1_CB
+MATERIAL                        0.001205                              AIR2
+#if Natural
+COMPOUND        -1.0       AIR                                        AIR2
+#else
+COMPOUND    -0.75527       N14  -0.01282      Ar40  -0.23178       O16AIR2
+COMPOUND    -0.00012       C12                                        AIR2
+#endif
+MATERIAL                           0.998                              WATER2
+#if Natural
+COMPOUND        -1.0     WATER                                        WATER2
+#else
+COMPOUND   -0.888106       O16 -0.111894     H1_WB                    WATER2
+#endif
+MATERIAL                            1.18                              PMMA2
+#if Natural
+COMPOUND        -1.0      PMMA                                        PMMA2
+#else
+COMPOUND    -0.59985       C12  -0.31962       O16  -0.08054     H1_CBPMMA2
+#endif
+ASSIGNMA    BLCKHOLE   BLKBODY
+ASSIGNMA      VACUUM       SRC
+#if Simple
+ASSIGNMA      VACUUM      VOID
+ASSIGNMA      WATER2      WALL
+#else
+ASSIGNMA        AIR2      VOID
+ASSIGNMA       PMMA2      WALL
+#endif
+ASSIGNMA      WATER2     WATER
+#if Neutron
+ASSIGNMA      WATER2    SPH_01    SPH_08
+#endif
+*LAM-BIAS                  0.05    WATER2    PROTON                    INEPRI
+USRBIN            10      DOSE       -21       1.0       1.0      30.0zdose
+USRBIN          -1.0      -1.0       0.0         1         1       300 &
+USRBIN            10      DOSE       -22       1.0       1.0      16.0avgdose
+USRBIN          -1.0      -1.0      14.0         1         1         1 &
+USRBIN            10      DOSE       -23      15.0      0.05      30.0hdose1mm
+USRBIN         -45.0     -0.05       0.0       600         1       300 &
+USRBIN            10      DOSE       -23      15.0       1.0      30.0hdose2cm
+USRBIN         -45.0      -1.0       0.0       600         1       300 &
+USRBIN            10      DOSE       -24      0.05      15.0      30.0vdose1mm
+USRBIN         -0.05     -15.0       0.0         1       300       300 &
+USRBIN            10      DOSE       -24       1.0      15.0      30.0vdose2cm
+USRBIN          -1.0     -15.0       0.0         1       300       300 &
+USRBDX           101  BEAMPART       -31       SRC      VOID          src_flu
+USRBDX           0.2       0.1     200.0                               &
+#if Neutron
+USRBIN            10   NEUTRON       -25      15.0      15.0      30.0neut_flu
+USRBIN         -45.0     -15.0       0.0       300       150       150 &
+USRTRACK          -1   NEUTRON       -33    SPH_010.52359878       114NeutT01
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_020.52359878       114NeutT02
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_030.52359878       114NeutT03
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_040.52359878       114NeutT04
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_050.52359878       114NeutT05
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_060.52359878       114NeutT06
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_070.52359878       114NeutT07
+USRTRACK    0.2238728.9125E-13                                         &
+USRTRACK          -1   NEUTRON       -33    SPH_080.52359878       114NeutT08
+USRTRACK    0.2238728.9125E-13                                         &
+#endif
+RANDOMIZ         1.0
+START          50000
+STOP
