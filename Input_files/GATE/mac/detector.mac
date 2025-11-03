@@ -1,0 +1,294 @@
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det1
+/gate/WaterCube/daughters/insert sphere
+/gate/Det1/setMaterial G4_WATER
+/gate/Det1/geometry/setRmin 0 cm
+/gate/Det1/geometry/setRmax 0.5 cm
+/gate/Det1/geometry/setPhiStart 0 deg
+/gate/Det1/geometry/setDeltaPhi 360 deg
+/gate/Det1/geometry/setThetaStart 0 deg
+/gate/Det1/geometry/setDeltaTheta 180 deg
+/gate/Det1/placement/setTranslation 0.0 60.0 0.0 mm
+/gate/Det1/vis/setVisible 1
+/gate/Det1/vis/setColor red
+/gate/Det1/vis/forceSolid
+
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det2
+/gate/WaterCube/daughters/insert sphere
+/gate/Det2/setMaterial G4_WATER
+/gate/Det2/geometry/setRmin 0 cm
+/gate/Det2/geometry/setRmax 0.5 cm
+/gate/Det2/geometry/setPhiStart 0 deg
+/gate/Det2/geometry/setDeltaPhi 360 deg
+/gate/Det2/geometry/setThetaStart 0 deg
+/gate/Det2/geometry/setDeltaTheta 180 deg
+/gate/Det2/placement/setTranslation 0.0 -40.0 0.0 mm
+/gate/Det2/vis/setVisible 1
+/gate/Det2/vis/setColor red
+/gate/Det2/vis/forceSolid
+
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det3
+/gate/WaterCube/daughters/insert sphere
+/gate/Det3/setMaterial Water
+/gate/Det3/geometry/setRmin 0 cm
+/gate/Det3/geometry/setRmax 0.5 cm
+/gate/Det3/geometry/setPhiStart 0 deg
+/gate/Det3/geometry/setDeltaPhi 360 deg
+/gate/Det3/geometry/setThetaStart 0 deg
+/gate/Det3/geometry/setDeltaTheta 180 deg
+/gate/Det3/placement/setTranslation 0.0 -190.0 0.0 mm
+/gate/Det3/vis/setVisible 1
+/gate/Det3/vis/setColor red
+/gate/Det3/vis/forceSolid
+
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det4
+/gate/WaterCube/daughters/insert sphere
+/gate/Det4/setMaterial G4_WATER
+/gate/Det4/geometry/setRmin 0 cm
+/gate/Det4/geometry/setRmax 0.5 cm
+/gate/Det4/geometry/setPhiStart 0 deg
+/gate/Det4/geometry/setDeltaPhi 360 deg
+/gate/Det4/geometry/setThetaStart 0 deg
+/gate/Det4/geometry/setDeltaTheta 180 deg
+/gate/Det4/placement/setTranslation 0.0 60.0 100.0 mm
+/gate/Det4/vis/setVisible 1
+/gate/Det4/vis/setColor red
+/gate/Det4/vis/forceSolid
+
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det5
+/gate/WaterCube/daughters/insert sphere
+/gate/Det5/setMaterial G4_WATER
+/gate/Det5/geometry/setRmin 0 cm
+/gate/Det5/geometry/setRmax 0.5 cm
+/gate/Det5/geometry/setPhiStart 0 deg
+/gate/Det5/geometry/setDeltaPhi 360 deg
+/gate/Det5/geometry/setThetaStart 0 deg
+/gate/Det5/geometry/setDeltaTheta 180 deg
+/gate/Det5/placement/setTranslation 0.0 -40.0 100.0 mm
+/gate/Det5/vis/setVisible 1
+/gate/Det5/vis/setColor red
+/gate/Det5/vis/forceSolid
+
+# 1 cm2 spherical detector
+/gate/WaterCube/daughters/name Det6
+/gate/WaterCube/daughters/insert sphere
+/gate/Det6/setMaterial G4_WATER
+/gate/Det6/geometry/setRmin 0 cm
+/gate/Det6/geometry/setRmax 0.5 cm
+/gate/Det6/geometry/setPhiStart 0 deg
+/gate/Det6/geometry/setDeltaPhi 360 deg
+/gate/Det6/geometry/setThetaStart 0 deg
+/gate/Det6/geometry/setDeltaTheta 180 deg
+/gate/Det6/placement/setTranslation 0.0 -190.0 100.0 mm
+/gate/Det6/vis/setVisible 1
+/gate/Det6/vis/setColor red
+/gate/Det6/vis/forceSolid
+
+#PhaseSpace actor
+/gate/actor/addActor PhaseSpaceActor              phaseSpace1
+/gate/actor/phaseSpace1/save                      output/phaseSpace1_{Ene}.root
+/gate/actor/phaseSpace1/attachTo                  Det1
+/gate/actor/phaseSpace1/enableEkine               true
+/gate/actor/phaseSpace1/enableXPosition           true
+/gate/actor/phaseSpace1/enableYPosition           true
+/gate/actor/phaseSpace1/enableZPosition           true
+/gate/actor/phaseSpace1/enableXDirection          false
+/gate/actor/phaseSpace1/enableYDirection          false
+/gate/actor/phaseSpace1/enableZDirection          false
+/gate/actor/phaseSpace1/enableProductionVolume    true 
+/gate/actor/phaseSpace1/enableProductionProcess   true
+/gate/actor/phaseSpace1/enableParticleName        true
+/gate/actor/phaseSpace1/storeSecondaries          true
+/gate/actor/phaseSpace1/addFilter                         particleFilter
+/gate/actor/phaseSpace1/particleFilter/addParticle        neutron
+
+/gate/actor/addActor PhaseSpaceActor              phaseSpace2
+/gate/actor/phaseSpace2/save                      output/phaseSpace2_{Ene}.root
+/gate/actor/phaseSpace2/attachTo                  Det2
+/gate/actor/phaseSpace2/enableEkine               true
+/gate/actor/phaseSpace2/enableXPosition           true
+/gate/actor/phaseSpace2/enableYPosition           true
+/gate/actor/phaseSpace2/enableZPosition           true
+/gate/actor/phaseSpace2/enableXDirection          false
+/gate/actor/phaseSpace2/enableYDirection          false
+/gate/actor/phaseSpace2/enableZDirection          false
+/gate/actor/phaseSpace2/enableProductionVolume    true 
+/gate/actor/phaseSpace2/enableProductionProcess   true
+/gate/actor/phaseSpace2/enableParticleName        true
+/gate/actor/phaseSpace2/storeSecondaries          true
+/gate/actor/phaseSpace2/addFilter                         particleFilter
+/gate/actor/phaseSpace2/particleFilter/addParticle        neutron
+
+/gate/actor/addActor PhaseSpaceActor              phaseSpace3
+/gate/actor/phaseSpace3/save                      output/phaseSpace3_{Ene}.root
+/gate/actor/phaseSpace3/attachTo                  Det3
+/gate/actor/phaseSpace3/enableEkine               true
+/gate/actor/phaseSpace3/enableXPosition           true
+/gate/actor/phaseSpace3/enableYPosition           true
+/gate/actor/phaseSpace3/enableZPosition           true
+/gate/actor/phaseSpace3/enableXDirection          false
+/gate/actor/phaseSpace3/enableYDirection          false
+/gate/actor/phaseSpace3/enableZDirection          false
+/gate/actor/phaseSpace3/enableProductionVolume    true 
+/gate/actor/phaseSpace3/enableProductionProcess   true
+/gate/actor/phaseSpace3/enableParticleName        true
+/gate/actor/phaseSpace3/storeSecondaries          true
+/gate/actor/phaseSpace3/addFilter                         particleFilter
+/gate/actor/phaseSpace3/particleFilter/addParticle        neutron
+
+/gate/actor/addActor PhaseSpaceActor              phaseSpace4
+/gate/actor/phaseSpace4/save                      output/phaseSpace4_{Ene}.root
+/gate/actor/phaseSpace4/attachTo                  Det4
+/gate/actor/phaseSpace4/enableEkine               true
+/gate/actor/phaseSpace4/enableXPosition           true
+/gate/actor/phaseSpace4/enableYPosition           true
+/gate/actor/phaseSpace4/enableZPosition           true
+/gate/actor/phaseSpace4/enableXDirection          false
+/gate/actor/phaseSpace4/enableYDirection          false
+/gate/actor/phaseSpace4/enableZDirection          false
+/gate/actor/phaseSpace4/enableProductionVolume    true 
+/gate/actor/phaseSpace4/enableProductionProcess   true
+/gate/actor/phaseSpace4/enableParticleName        true
+/gate/actor/phaseSpace4/storeSecondaries          true
+/gate/actor/phaseSpace4/addFilter                         particleFilter
+/gate/actor/phaseSpace4/particleFilter/addParticle        neutron
+
+/gate/actor/addActor PhaseSpaceActor              phaseSpace5
+/gate/actor/phaseSpace5/save                      output/phaseSpace5_{Ene}.root
+/gate/actor/phaseSpace5/attachTo                  Det5
+/gate/actor/phaseSpace5/enableEkine               true
+/gate/actor/phaseSpace5/enableXPosition           true
+/gate/actor/phaseSpace5/enableYPosition           true
+/gate/actor/phaseSpace5/enableZPosition           true
+/gate/actor/phaseSpace5/enableXDirection          false
+/gate/actor/phaseSpace5/enableYDirection          false
+/gate/actor/phaseSpace5/enableZDirection          false
+/gate/actor/phaseSpace5/enableProductionVolume    true 
+/gate/actor/phaseSpace5/enableProductionProcess   true
+/gate/actor/phaseSpace5/enableParticleName        true
+/gate/actor/phaseSpace5/storeSecondaries          true
+/gate/actor/phaseSpace5/addFilter                         particleFilter
+/gate/actor/phaseSpace5/particleFilter/addParticle        neutron
+
+/gate/actor/addActor PhaseSpaceActor              phaseSpace6
+/gate/actor/phaseSpace6/save                      output/phaseSpace6_{Ene}.root
+/gate/actor/phaseSpace6/attachTo                  Det6
+/gate/actor/phaseSpace6/enableEkine               true
+/gate/actor/phaseSpace6/enableXPosition           true
+/gate/actor/phaseSpace6/enableYPosition           true
+/gate/actor/phaseSpace6/enableZPosition           true
+/gate/actor/phaseSpace6/enableXDirection          false
+/gate/actor/phaseSpace6/enableYDirection          false
+/gate/actor/phaseSpace6/enableZDirection          false
+/gate/actor/phaseSpace6/enableProductionVolume    true 
+/gate/actor/phaseSpace6/enableProductionProcess   true
+/gate/actor/phaseSpace6/enableParticleName        true
+/gate/actor/phaseSpace6/storeSecondaries          true
+/gate/actor/phaseSpace6/addFilter                         particleFilter
+/gate/actor/phaseSpace6/particleFilter/addParticle        neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor1
+/gate/actor/FluenceActor1/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor1/attachTo              Det1
+/gate/actor/FluenceActor1/enableEdepHisto          false
+/gate/actor/FluenceActor1/enableEdepSpectrum          false
+/gate/actor/FluenceActor1/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor1/enableElossHisto         false
+/gate/actor/FluenceActor1/setLogBinWidth           true
+/gate/actor/FluenceActor1/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor1/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor1/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor1/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor1/saveAsText                               false
+/gate/actor/FluenceActor1/addFilter                       particleFilter
+/gate/actor/FluenceActor1/particleFilter/addParticle      neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor2
+/gate/actor/FluenceActor2/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor2/attachTo              Det2
+/gate/actor/FluenceActor2/enableEdepHisto          false
+/gate/actor/FluenceActor2/enableEdepSpectrum          false
+/gate/actor/FluenceActor2/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor2/enableElossHisto         false
+/gate/actor/FluenceActor2/setLogBinWidth           true
+/gate/actor/FluenceActor2/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor2/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor2/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor2/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor2/saveAsText                               false
+/gate/actor/FluenceActor2/addFilter                       particleFilter
+/gate/actor/FluenceActor2/particleFilter/addParticle      neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor3
+/gate/actor/FluenceActor3/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor3/attachTo              Det3
+/gate/actor/FluenceActor3/enableEdepHisto          false
+/gate/actor/FluenceActor3/enableEdepSpectrum          false
+/gate/actor/FluenceActor3/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor3/enableElossHisto         false
+/gate/actor/FluenceActor3/setLogBinWidth           true
+/gate/actor/FluenceActor3/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor3/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor3/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor3/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor3/saveAsText                               false
+/gate/actor/FluenceActor3/addFilter                       particleFilter
+/gate/actor/FluenceActor3/particleFilter/addParticle      neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor4
+/gate/actor/FluenceActor4/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor4/attachTo              Det4
+/gate/actor/FluenceActor4/enableEdepHisto          false
+/gate/actor/FluenceActor4/enableEdepSpectrum          false
+/gate/actor/FluenceActor4/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor4/enableElossHisto         false
+/gate/actor/FluenceActor4/setLogBinWidth           true
+/gate/actor/FluenceActor4/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor4/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor4/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor4/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor4/saveAsText                               false
+/gate/actor/FluenceActor4/addFilter                       particleFilter
+/gate/actor/FluenceActor4/particleFilter/addParticle      neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor5
+/gate/actor/FluenceActor5/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor5/attachTo              Det5
+/gate/actor/FluenceActor5/enableEdepHisto          false
+/gate/actor/FluenceActor5/enableEdepSpectrum          false
+/gate/actor/FluenceActor5/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor5/enableElossHisto         false
+/gate/actor/FluenceActor5/setLogBinWidth           true
+/gate/actor/FluenceActor5/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor5/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor5/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor5/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor5/saveAsText                               false
+/gate/actor/FluenceActor5/addFilter                       particleFilter
+/gate/actor/FluenceActor5/particleFilter/addParticle      neutron
+
+/gate/actor/addActor  EnergySpectrumActor  FluenceActor6
+/gate/actor/FluenceActor6/save                  output/Fluence_{Ene}.root
+/gate/actor/FluenceActor6/attachTo              Det1
+/gate/actor/FluenceActor6/enableEdepHisto          false
+/gate/actor/FluenceActor6/enableEdepSpectrum          false
+/gate/actor/FluenceActor6/enableFluenceTrackSpectrum  true
+/gate/actor/FluenceActor6/enableElossHisto         false
+/gate/actor/FluenceActor6/setLogBinWidth           true
+/gate/actor/FluenceActor6/normalizeToNbPrimaryEvents                   true
+/gate/actor/FluenceActor6/energySpectrum/setEmin              1e-9 MeV
+/gate/actor/FluenceActor6/energySpectrum/setEmax              1e3 MeV
+/gate/actor/FluenceActor6/energySpectrum/setNumberOfBins      120
+/gate/actor/FluenceActor6/saveAsText                               false
+/gate/actor/FluenceActor6/addFilter                       particleFilter
+/gate/actor/FluenceActor6/particleFilter/addParticle      neutron
+
+
+
+
+
+

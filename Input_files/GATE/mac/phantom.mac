@@ -1,0 +1,68 @@
+/gate/world/daughters/name             Envelop
+/gate/world/daughters/insert           box
+/gate/Envelop/geometry/setXLength         300. mm
+/gate/Envelop/geometry/setYLength         600. mm
+/gate/Envelop/geometry/setZLength         300. mm
+/gate/Envelop/setMaterial              PMMA
+/gate/Envelop/placement/setTranslation 0. -15. 0. cm
+/gate/Envelop/vis/setVisible 1
+/gate/Envelop/vis/setColor yellow
+
+/gate/Envelop/daughters/name            Envelop2
+/gate/Envelop/daughters/insert          box
+/gate/Envelop2/geometry/setXLength      120. mm
+/gate/Envelop2/geometry/setYLength      120. mm
+/gate/Envelop2/geometry/setZLength      11. mm
+/gate/Envelop2/setMaterial              Water
+/gate/Envelop2/placement/setTranslation 0. 150. -140.5 mm
+/gate/Envelop2/vis/setVisible 1
+/gate/Envelop2/vis/setColor cyan
+/gate/Envelop2/vis/forceSolid
+
+/gate/Envelop/daughters/name             WaterCube
+/gate/Envelop/daughters/insert           box
+/gate/WaterCube/geometry/setXLength      270 mm
+/gate/WaterCube/geometry/setYLength      570 mm
+/gate/WaterCube/geometry/setZLength      270 mm
+/gate/WaterCube/setMaterial              Water
+/gate/WaterCube/placement/setTranslation 0. 0. 0. cm
+/gate/WaterCube/vis/setVisible 1
+/gate/WaterCube/vis/setColor cyan
+/gate/WaterCube/vis/forceSolid
+
+########### Physics cuts #################
+
+/gate/physics/Gamma/SetCutInRegion      WaterCube 1 mm
+/gate/physics/Electron/SetCutInRegion   WaterCube 1 mm
+/gate/physics/Positron/SetCutInRegion   WaterCube 1 mm
+/gate/physics/Proton/SetCutInRegion     WaterCube 1 mm
+/gate/physics/SetMaxStepSizeInRegion    WaterCube 1 mm
+
+/gate/physics/Gamma/SetCutInRegion      Envelop 1 mm
+/gate/physics/Electron/SetCutInRegion   Envelop 1 mm
+/gate/physics/Positron/SetCutInRegion   Envelop 1 mm
+/gate/physics/Proton/SetCutInRegion     Envelop 1 mm
+/gate/physics/SetMaxStepSizeInRegion    Envelop 1 mm
+
+/gate/physics/Gamma/SetCutInRegion      Envelop2 1 mm
+/gate/physics/Electron/SetCutInRegion   Envelop2 1 mm
+/gate/physics/Positron/SetCutInRegion   Envelop2 1 mm
+/gate/physics/Proton/SetCutInRegion     Envelop2 1 mm
+/gate/physics/SetMaxStepSizeInRegion    Envelop2 1 mm
+
+/gate/physics/ActivateStepLimiter proton
+/gate/physics/SetMaxStepSizeInRegion Envelop 1 mm
+/gate/physics/SetMaxStepSizeInRegion Envelop2 1 mm
+/gate/physics/SetMaxStepSizeInRegion WaterCube 1 mm
+
+
+########### Actors #################
+
+/gate/actor/addActor DoseActor              dose_water
+/gate/actor/dose_water/save                 /output/SOBP_{Ene}.mhd
+/gate/actor/dose_water/attachTo             Envelop
+/gate/actor/dose_water/stepHitType	    random
+/gate/actor/dose_water/setSize		    300. 600. 300. mm
+/gate/actor/dose_water/setResolution	    300 600 300
+/gate/actor/dose_water/enableDose           true
+/gate/actor/dose_water/enableUncertaintyDose true

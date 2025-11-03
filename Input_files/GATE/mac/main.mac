@@ -1,0 +1,65 @@
+#==============================================================================================
+# Geometry (world)
+#==============================================================================================
+
+/gate/geometry/setMaterialDatabase  data/GateMaterials.db
+/gate/world/setMaterial             Air
+/gate/world/geometry/setXLength     4 m 
+/gate/world/geometry/setYLength     4 m 
+/gate/world/geometry/setZLength     4 m 
+
+#==============================================================================================
+# Object 
+#==============================================================================================
+
+/control/execute mac/phantom.mac
+
+#============================================================================================
+# Detector
+#============================================================================================
+
+/control/execute mac/detector.mac
+
+
+#==============================================================================================
+# Physics
+#==============================================================================================
+
+/gate/physics/addPhysicsList QGSP_BIC_AllHP
+
+/gate/physics/Gamma/SetCutInRegion      world 1 mm
+/gate/physics/Electron/SetCutInRegion   world 1 mm
+/gate/physics/Positron/SetCutInRegion   world 1 mm
+/gate/physics/Proton/SetCutInRegion     world 1 mm
+
+
+#==============================================================================================
+# Particles statistics  
+#==============================================================================================
+
+/gate/actor/addActor  SimulationStatisticActor stat
+/gate/actor/stat/save output/statistic.txt
+
+#==============================================================================================
+# Initialization
+#==============================================================================================
+
+/gate/run/initialize
+
+#==============================================================================================
+# Proton Beam 
+#==============================================================================================
+
+/control/execute mac/beam.mac
+
+#==============================================================================================
+# Main program
+#==============================================================================================
+
+#/control/execute mac/visu.mac 
+
+/gate/random/setEngineName MersenneTwister
+/gate/random/setEngineSeed auto
+
+/gate/application/setTotalNumberOfPrimaries {Nprim}
+/gate/application/start

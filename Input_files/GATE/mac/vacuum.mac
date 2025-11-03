@@ -1,0 +1,8 @@
+/gate/world/daughters/name             vac
+/gate/world/daughters/insert           cylinder
+/gate/vac/geometry/setRmin         0 cm
+/gate/vac/geometry/setRmax         5 cm
+/gate/vac/geometry/setHeight       100 cm
+/gate/vac/setMaterial              Vacuum
+/gate/vac/placement/setTranslation 0.0 0.0 -50. cm
+/gate/vac/vis/setVisible 1

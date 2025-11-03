@@ -1,0 +1,12 @@
+/gate/source/addSource mybeam gps
+/gate/source/mybeam/gps/particle       proton
+/gate/source/mybeam/gps/ene/type Gauss
+/gate/source/mybeam/gps/ene/mono {Ene} MeV
+/gate/source/mybeam/gps/ene/sigma {Sig} MeV
+/gate/source/mybeam/gps/type Plane
+/gate/source/mybeam/gps/shape Square
+/gate/source/mybeam/gps/halfx 5. cm
+/gate/source/mybeam/gps/halfy 5. cm
+/gate/source/mybeam/gps/pos/centre     0. 0. -50. cm
+/gate/source/mybeam/gps/direction      0 0 1
+
